@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Happy Birthday Prem 💙</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Gaegu:wght@400;700&family=Alfa+Slab+One&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <main>
+
+        <!-- PAGE 1: WELCOME -->
+
+        <section id="s1" class="page active">
+
+            <div class="hanging-decoration left">🎀</div>
+            <div class="hanging-decoration right">💙</div>
+
+            <div class="small-heading">
+                A SPECIAL DAY FOR SOMEONE SPECIAL
+            </div>
+
+            <h1 id="hello">
+                Happy Birthday
+                <span>Prem</span>
+            </h1>
+
+            <div class="welcome-photo">
+                <img src="images/prem.jpeg" alt="Cute birthday cat">
+            </div>
+
+            <p class="welcome-message">
+                Today is all about you!
+                I've prepared a little surprise.
+            </p>
+
+            <button class="main-button" data-go="s2">
+                Open your surprise
+            </button>
+
+            <div class="bottom-decoration">
+                Made with love ♡
+            </div>
+
+        </section>
+
+
+        <!-- PAGE 2: BIRTHDAY QUESTION -->
+
+        <section id="s2" class="page">
+
+            <h1>Are you ready for your surprise?</h1>
+
+            <div class="cat-picture">
+                <img src="images/cat.jpg" alt="Cute cat">
+            </div>
+
+            <p>I've prepared something special for you!</p>
+
+            <button class="main-button" data-go="s3">
+                Yes, let's go!
+            </button>
+
+            <button class="secondary-button" data-go="s2">
+                Not yet...
+            </button>
+
+        </section>
+
+
+        <!-- PAGE 3: BIRTHDAY CAKE -->
+
+        <section id="s3" class="page">
+
+            <h1 id="ct">Blow out the candles!</h1>
+
+            <div id="cake">
+                <div class="candles"></div>
+                <div class="cake-layer"></div>
+                <div class="cake-layer"></div>
+            </div>
+
+            <p id="hint">Tap each candle to blow it out.</p>
+
+            <button class="main-button" id="next" data-go="s4" hidden>
+                Next
+            </button>
+
+        </section>
+
+
+        <!-- PAGE 4: ACCEPT GIFTS -->
+
+        <section id="s4" class="page">
+
+            <h1>Accept your gifts?</h1>
+
+            <div class="gift-cat">
+                <img src="images/cat.jpg" alt="Birthday cat">
+            </div>
+
+            <button class="main-button" data-go="s5">
+                Yes!
+            </button>
+
+            <button class="secondary-button" data-go="no">
+                No
+            </button>
+
+        </section>
+
+
+        <!-- PAGE 5: NO -->
+
+        <section id="no" class="page">
+
+            <h1>Please try again!</h1>
+
+            <p>You have some surprises waiting for you.</p>
+            <div class="gift-cat">
+                <img src="images/sad_cat.jpg" alt="Birthday cat">
+            </div>
+            <button class="main-button" data-go="s4">
+                Okay!
+            </button>
+
+        </section>
+
+
+        <!-- PAGE 6: GIFT SELECTION -->
+
+        <section id="s5" class="page">
+
+            <h1>Choose your gift</h1>
+
+            <div class="gift-container">
+
+                <button class="gift-card" data-go="letter">
+                    <span>Letter</span>
+                </button>
+
+                <button class="gift-card" data-go="flowers">
+                    <span>Flowers</span>
+                </button>
+
+                <button class="gift-card" data-go="book">
+                    <span>Memories</span>
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- PAGE 7: LETTER -->
+
+        <section id="letter" class="page">
+
+            <h1>A letter for you</h1>
+
+            <div class="letter-paper" id="msg"></div>
+
+            <button class="secondary-button" data-go="s5">
+                Back to gifts
+            </button>
+
+        </section>
+
+
+        <!-- PAGE 8: FLOWERS -->
+
+        <section id="flowers" class="page">
+
+            <h1>Some flowers for you!</h1>
+
+            <div class="flower-picture">
+                <img src="images/flower.jpg" alt="Flowers">
+            </div>
+
+            <button class="secondary-button" data-go="s5">
+                Back to gifts
+            </button>
+
+        </section>
+
+
+        <!-- PAGE 9: MEMORIES -->
+
+        <section id="book" class="page">
+
+            <h1>Our memories</h1>
+
+            <div class="memory-picture">
+                <img id="memory-img" src="images/photo1.jpg" alt="Memory">
+            </div>
+
+            <p id="memory-caption"></p>
+
+            <button id="previous">Previous</button>
+            <button id="turn">Next page</button>
+
+            <button class="secondary-button" data-go="s5">
+                Back to gifts
+            </button>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

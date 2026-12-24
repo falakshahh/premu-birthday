@@ -1,0 +1,667 @@
+
+/* =================================
+   1. BASIC SETTINGS
+================================= */
+
+:root {
+    --paper: #fbf8f1;
+    --blue: #527bbd;
+    --light-blue: #c5d8f3;
+    --dark-blue: #253b65;
+    --white: #ffffff;
+    --pink: #f5dce3;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Gaegu', cursive;
+    color: var(--dark-blue);
+
+    background-color: var(--paper);
+
+    background-image: radial-gradient(
+        var(--light-blue) 3px,
+        transparent 3px
+    );
+
+    background-size: 26px 26px;
+
+    overflow-x: hidden;
+}
+
+
+/* =================================
+   2. DECORATIVE SIDE BORDERS
+================================= */
+
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    width: 17px;
+    z-index: 5;
+    pointer-events: none;
+
+    background:
+        repeating-linear-gradient(
+            0deg,
+            #6e91c755 0 10px,
+            transparent 10px 20px
+        ),
+        repeating-linear-gradient(
+            90deg,
+            #6e91c755 0 10px,
+            #ffffff88 10px 20px
+        );
+}
+
+body::before {
+    left: 0;
+}
+
+body::after {
+    right: 0;
+}
+
+
+/* =================================
+   3. MAIN CONTAINER
+================================= */
+
+main {
+    width: 100%;
+    max-width: 650px;
+    min-height: 100vh;
+
+    margin: auto;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 40px 35px;
+}
+
+
+/* =================================
+   4. PAGE DESIGN
+================================= */
+
+.page {
+    display: none;
+
+    width: 100%;
+
+    padding: 35px 25px;
+
+    text-align: center;
+
+    background: var(--paper);
+
+    border: 3px solid var(--light-blue);
+
+    outline: 5px solid #ffffffaa;
+    outline-offset: -12px;
+
+    border-radius: 8px;
+
+    box-shadow: 0 8px 25px #526d9622;
+
+    position: relative;
+}
+
+.page.active {
+    display: block;
+    animation: pageAppear .8s ease;
+}
+
+@keyframes pageAppear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =================================
+   5. HEADINGS
+================================= */
+
+h1 {
+    font-family: 'Dancing Script', cursive;
+
+    font-size: clamp(38px, 8vw, 55px);
+
+    color: var(--blue);
+
+    line-height: 1.2;
+
+    margin: 18px 0;
+}
+
+h1 span {
+    display: inline-block;
+    color: var(--dark-blue);
+}
+
+p {
+    font-size: 23px;
+    line-height: 1.5;
+    margin: 15px 0;
+}
+
+
+/* =================================
+   6. SMALL HEADING
+================================= */
+
+.small-heading {
+    display: inline-block;
+
+    background: var(--light-blue);
+
+    color: var(--dark-blue);
+
+    padding: 7px 18px;
+
+    border: 1px dashed var(--blue);
+
+    border-radius: 30px;
+
+    font-size: 19px;
+
+    margin: 15px 0;
+}
+
+
+/* =================================
+   7. HANGING DECORATIONS
+================================= */
+
+.hanging-decoration {
+    position: absolute;
+
+    top: -20px;
+
+    font-size: 38px;
+
+    animation: swing 2s ease-in-out infinite alternate;
+
+    transform-origin: top center;
+}
+
+.hanging-decoration.left {
+    left: 25px;
+}
+
+.hanging-decoration.right {
+    right: 25px;
+}
+
+@keyframes swing {
+    from {
+        transform: rotate(-10deg);
+    }
+
+    to {
+        transform: rotate(10deg);
+    }
+}
+
+
+/* =================================
+   8. WELCOME PHOTO
+================================= */
+
+.welcome-photo {
+    width: 230px;
+    height: 230px;
+
+    margin: 25px auto;
+
+    padding: 10px 10px 18px;
+
+    background: white;
+
+    box-shadow: 0 5px 15px #0002;
+
+    transform: rotate(-4deg);
+
+    transition: .4s;
+}
+
+.welcome-photo:hover {
+    transform: rotate(0deg) scale(1.05);
+}
+
+.welcome-photo img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+.welcome-message {
+    font-size: 23px;
+    margin: 25px 0;
+}
+
+.bottom-decoration {
+    margin-top: 25px;
+    color: var(--blue);
+    font-size: 20px;
+}
+
+
+/* =================================
+   9. BUTTONS
+================================= */
+
+button {
+    font-family: 'Gaegu', cursive;
+
+    font-size: 23px;
+
+    cursor: pointer;
+
+    transition: .3s;
+}
+
+.main-button {
+    background: var(--blue);
+
+    color: white;
+
+    border: 2px dashed white;
+
+    outline: 2px solid var(--blue);
+
+    border-radius: 40px;
+
+    padding: 10px 28px;
+
+    margin: 10px 5px;
+
+    box-shadow: 0 4px 10px #527bbd33;
+}
+
+.main-button:hover {
+    background: var(--dark-blue);
+    transform: translateY(-4px);
+}
+
+.secondary-button {
+    background: white;
+
+    color: var(--dark-blue);
+
+    border: 2px dashed var(--blue);
+
+    border-radius: 40px;
+
+    padding: 10px 28px;
+
+    margin: 10px 5px;
+}
+
+.secondary-button:hover {
+    background: var(--light-blue);
+    transform: translateY(-3px);
+}
+
+button:focus-visible {
+    outline: 3px solid var(--dark-blue);
+    outline-offset: 4px;
+}
+
+
+/* =================================
+   10. CAT PICTURES
+================================= */
+
+.cat-picture,
+.gift-cat {
+    width: 260px;
+    height: 240px;
+
+    margin: 20px auto;
+}
+
+.cat-picture img,
+.gift-cat img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    animation: catFloat 2s ease-in-out infinite alternate;
+}
+
+@keyframes catFloat {
+    from {
+        transform: translateY(0) rotate(-3deg);
+    }
+
+    to {
+        transform: translateY(-12px) rotate(3deg);
+    }
+}
+
+
+/* =================================
+   11. BIRTHDAY CAKE
+================================= */
+
+#cake {
+    width: 250px;
+    margin: 45px auto 20px;
+}
+
+.candles {
+    height: 60px;
+
+    display: flex;
+    justify-content: space-evenly;
+    align-items: end;
+}
+
+.candle {
+    width: 13px;
+    height: 50px;
+
+    position: relative;
+
+    border: none;
+    border-radius: 4px;
+
+    background: repeating-linear-gradient(
+        45deg,
+        white 0 6px,
+        var(--blue) 6px 12px
+    );
+}
+
+.candle::after {
+    content: "";
+
+    position: absolute;
+
+    width: 16px;
+    height: 22px;
+
+    top: -23px;
+    left: -2px;
+
+    border-radius: 50% 50% 45% 45%;
+
+    background: radial-gradient(
+        circle,
+        #fff4a0,
+        #ff983e
+    );
+
+    animation: flame 0.5s infinite alternate;
+}
+
+.candle.out::after {
+    display: none;
+}
+
+@keyframes flame {
+    to {
+        transform: scale(.85, 1.1);
+    }
+}
+
+.cake-layer {
+    height: 60px;
+
+    background: #f3d7c3;
+
+    border-top: 15px solid white;
+
+    border-radius: 12px;
+
+    box-shadow: 0 4px 8px #0002;
+}
+
+.cake-layer:last-child {
+    background: #a9c5ec;
+    margin-top: 5px;
+}
+
+
+/* =================================
+   12. GIFT CARDS
+================================= */
+
+.gift-container {
+    display: flex;
+
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+    margin: 30px 0;
+}
+
+.gift-card {
+    width: 145px;
+    min-height: 130px;
+
+    background: white;
+
+    border: 3px dashed var(--light-blue);
+
+    border-radius: 15px;
+
+    color: var(--dark-blue);
+
+    box-shadow: 0 5px 12px #0001;
+}
+
+.gift-card:hover {
+    transform: translateY(-8px) rotate(-2deg);
+    border-color: var(--blue);
+}
+
+
+/* =================================
+   13. LETTER PAPER
+================================= */
+
+.letter-paper {
+    background: #fffdf5;
+
+    color: #34425d;
+
+    padding: 30px;
+
+    margin: 25px auto;
+
+    border-left: 5px solid var(--blue);
+
+    box-shadow: 0 5px 15px #0002;
+
+    border-radius: 5px;
+
+    text-align: left;
+
+    white-space: pre-line;
+
+    font-size: 23px;
+
+    line-height: 1.8;
+}
+
+
+/* =================================
+   14. FLOWER IMAGE
+================================= */
+
+.flower-picture {
+    width: 280px;
+    height: 350px;
+
+    margin: 25px auto;
+
+    background: white;
+
+    padding: 10px;
+
+    box-shadow: 0 5px 15px #0002;
+
+    transform: rotate(-3deg);
+}
+
+.flower-picture img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+
+/* =================================
+   15. MEMORY BOOK
+================================= */
+
+.memory-picture {
+    max-width: 350px;
+
+    margin: 25px auto;
+
+    padding: 12px;
+
+    background: white;
+
+    box-shadow: 0 5px 15px #0002;
+
+    transform: rotate(-2deg);
+}
+
+.memory-picture img {
+    width: 100%;
+    height: 250px;
+
+    object-fit: cover;
+}
+
+#memory-caption {
+    color: var(--blue);
+
+    font-family: 'Dancing Script', cursive;
+
+    font-size: 29px;
+}
+
+
+/* =================================
+   16. HIDDEN BUTTON
+================================= */
+
+[hidden] {
+    display: none !important;
+}
+
+
+/* =================================
+   17. MOBILE RESPONSIVENESS
+================================= */
+
+@media(max-width: 500px) {
+
+    main {
+        padding: 35px 22px;
+    }
+
+    .page {
+        padding: 30px 15px;
+    }
+
+    h1 {
+        font-size: 39px;
+    }
+
+    .welcome-photo {
+        width: 190px;
+        height: 190px;
+    }
+
+    .cat-picture,
+    .gift-cat {
+        width: 220px;
+        height: 210px;
+    }
+
+    .gift-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .gift-card {
+        width: 80%;
+        min-height: 65px;
+    }
+
+    .letter-paper {
+        padding: 20px;
+        font-size: 21px;
+    }
+    .flower-picture {
+        height: 250px;
+        width: 210px;
+    }
+}
+
+
+/* =================================
+   18. REDUCED MOTION
+================================= */
+
+@media(prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+
+/* BIRTHDAY CELEBRATION SPRINKLES */
+
+.decoration {
+    position: fixed;
+    bottom: -30px;
+    z-index: 999;
+    pointer-events: none;
+    animation: sprinkleFloat var(--duration, 4s) linear forwards;
+}
+
+@keyframes sprinkleFloat {
+    0% {
+        transform: translateY(0) rotate(0deg) scale(1);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(360deg) scale(0.5);
+        opacity: 0;
+    }
+}
